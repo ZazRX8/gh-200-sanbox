@@ -1,0 +1,23 @@
+name: Primer Workflow GH-200
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: 
+jobs:
+  test-job:
+    name: Mi primer Job de prueba
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Ejecutar un script simple
+        run: |
+          echo "¡Hola desde GitHub Actions!"
+          echo "Ejecutando en el SO: $RUNNER_OS"
+
+      - name: Saludo personalizado
+        run: echo "Preparando la certificación GH-200 con éxito."
