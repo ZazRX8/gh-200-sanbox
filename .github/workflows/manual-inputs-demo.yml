@@ -1,0 +1,31 @@
+name: Practica Inputs y Condiciones
+
+on:
+  workflow_dispatch:
+    inputs:
+      usuario:
+        description: 'Tu nombre'
+        required: true
+        default: 'Gleb'
+      entorno:
+        description: 'Elige entorno (dev / prod)'
+        required: true
+        default: 'dev'
+
+jobs:
+  check-inputs:
+    name: Verificar parametros
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar datos recibidos
+        run: |
+          echo "Hola, ${{ inputs.usuario }}!"
+          echo "Entorno elegido: ${{ inputs.entorno }}"
+
+      - name: Solo para produccion
+        if: inputs.entorno == 'prod'
+        run: echo "Ejecutando despliegue CRITICO en PRODUCCION!"
+
+      - name: Solo para desarrollo
+        if: inputs.entorno != 'prod'
+        run: echo "Modo seguro de pruebas (no es prod)."
